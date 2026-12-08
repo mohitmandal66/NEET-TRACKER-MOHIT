@@ -1,411 +1,1408 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DR. MOHIT | MISSION AIIMS DELHI 2027</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #020617; scroll-behavior: smooth; color: #f1f5f9; }
-        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
-        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-        
-        @keyframes sparkle {
-            0% { border-color: #ffd700; box-shadow: 0 0 5px #ffd700; }
-            50% { border-color: #ffffff; box-shadow: 0 0 20px #ffaa00; }
-            100% { border-color: #ffd700; box-shadow: 0 0 5px #ffd700; }
-        }
-        .today-sparkle {
-            animation: sparkle 1.5s infinite;
-            border: 2px solid #ffd700 !important;
-            background: rgba(255, 215, 0, 0.1) !important;
-            color: #fff !important;
-            font-weight: 900 !important;
-        }
-        .selected-date { border: 2px solid #3b82f6 !important; background: rgba(59, 130, 246, 0.2); }
-        input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
-
-        .road-path {
-            height: 48px;
-            background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
-            border-bottom: 3px dashed rgba(255, 255, 255, 0.1);
-            position: relative;
-            border-radius: 12px;
-            margin-top: 20px;
-        }
-        .avatar-mohit {
-            position: absolute;
-            bottom: 6px;
-            width: 44px;
-            height: 44px;
-            transition: left 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 20;
-            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
-            border-radius: 50%;
-            object-fit: cover;
-        }
-        .aiims-dest {
-            position: absolute;
-            right: -10px;
-            top: -24px;
-            width: 70px;
-            height: 70px;
-            z-index: 10;
-            filter: drop-shadow(0 0 15px rgba(234, 179, 8, 0.3));
-        }
-
-        /* Countdown neon styling */
-        .neon-number {
-            font-family: 'Consolas', monospace;
-            color: #00d2ff;
-            text-shadow: 0 0 16px rgba(0, 210, 255, 0.45);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DR. MOHIT | MISSION AIIMS DELHI 2027</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #020617;
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  @keyframes sparkle {
+    0% { border-color: #ffd700; box-shadow: 0 0 6px rgba(255, 215, 0, 0.7); }
+    50% { border-color: #ffffff; box-shadow: 0 0 18px rgba(255, 170, 0, 0.95); }
+    100% { border-color: #ffd700; box-shadow: 0 0 6px rgba(255, 215, 0, 0.7); }
+  }
+  .today-sparkle {
+    animation: sparkle 1.6s infinite;
+    border: 2px solid #ffd700 !important;
+    font-weight: 900 !important;
+  }
+  .selected-date {
+    border: 2px solid #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+  }
+  .road-path {
+    height: 48px;
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    border-bottom: 3px dashed rgba(255, 255, 255, 0.12);
+    position: relative;
+    border-radius: 12px;
+    margin-top: 20px;
+  }
+  .avatar-mohit {
+    position: absolute;
+    bottom: 6px;
+    width: 44px;
+    height: 44px;
+    transition: left 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 20;
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .aiims-dest {
+    position: absolute;
+    right: -10px;
+    top: -24px;
+    width: 70px;
+    height: 70px;
+    z-index: 10;
+    filter: drop-shadow(0 0 15px rgba(234, 179, 8, 0.35));
+    border-radius: 14px;
+    object-fit: cover;
+  }
+  .neon-number {
+    font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #00d2ff;
+    text-shadow: 0 0 16px rgba(0, 210, 255, 0.45);
+  }
+  .subject-tab {
+    padding: 7px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+  }
+  .subject-tab.active {
+    background: #ca8a04;
+    color: #020617;
+  }
+  .subject-tab:not(.active) {
+    color: #94a3b8;
+  }
+  .subject-tab:not(.active):hover {
+    color: #ffffff;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 50;
+    overflow-y: auto;
+    padding: 18px;
+  }
+  .modal-card {
+    max-width: 920px;
+    margin: 20px auto;
+    background: #071225;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 24px;
+    padding: 24px;
+  }
+  .chapter-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #0f172a;
+    border: 1px solid #263449;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .chapter-btn:hover {
+    border-color: #eab308;
+    background: #132038;
+  }
+  .timer-display {
+    font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: clamp(32px, 7vw, 64px);
+    font-variant-numeric: tabular-nums;
+    color: #00d2ff;
+    text-shadow: 0 0 18px rgba(0, 210, 255, 0.4);
+  }
+  .stat-card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .small-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 800;
+  }
+  .action-btn {
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .action-btn:active {
+    transform: scale(0.97);
+  }
+  @media (max-width: 640px) {
+    .modal-card { padding: 16px; margin: 6px auto; }
+    .calendar-grid { gap: 4px; }
+  }
+</style>
 </head>
-<body class="min-h-screen pb-12 px-4">
+<body class="min-h-screen pb-12 px-3 sm:px-4">
 
-    <!-- Top Banner -->
-    <header class="max-w-7xl mx-auto pt-6 mb-6">
-        <div class="glass rounded-3xl p-6 flex flex-wrap items-center justify-between border-l-4 border-yellow-500 relative overflow-hidden">
-            <div class="absolute top-0 right-0 p-4 opacity-5 text-7xl italic font-black pointer-events-none select-none">AIIMS</div>
-            <div class="flex items-center gap-5 relative z-10">
-                <div class="w-14 h-14 bg-gradient-to-tr from-yellow-600 to-yellow-300 rounded-2xl flex items-center justify-center font-black text-2xl text-slate-900 shadow-xl shadow-yellow-500/20">DR</div>
-                <div>
-                    <h3 class="text-2xl font-black text-white tracking-tighter uppercase italic">Dr. Mohit Mandal <span class="text-yellow-500 underline">AIIMS DELHI</span></h3>
-                    <p class="text-blue-400 text-xs font-black tracking-widest mt-1 uppercase italic">TARGET: 2 MAY 2027 | MISSION COMMAND CENTER</p>
-                </div>
-            </div>
-            <div class="mt-4 md:mt-0 text-right">
-                <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold block">Active System Date</span>
-                <span id="nav-display-date" class="text-sm font-bold text-yellow-400"></span>
-            </div>
+<!-- Toast Notification Container -->
+<div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+<!-- Header -->
+<header class="max-w-7xl mx-auto pt-6 mb-6">
+  <div class="glass rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between border-l-4 border-yellow-500 relative overflow-hidden">
+    <div class="absolute top-0 right-0 p-4 opacity-5 text-7xl italic font-black pointer-events-none select-none">AIIMS</div>
+    <div class="flex items-center gap-4 sm:gap-5 relative z-10">
+      <div class="w-14 h-14 bg-gradient-to-tr from-yellow-600 to-yellow-300 rounded-2xl flex items-center justify-center font-black text-2xl text-slate-900 shadow-xl shadow-yellow-500/20 shrink-0">DR</div>
+      <div>
+        <h3 class="text-xl md:text-2xl font-black text-white tracking-tighter uppercase italic">
+          Dr. Mohit Mandal <span class="text-yellow-500 underline">AIIMS DELHI</span>
+        </h3>
+        <p class="text-blue-400 text-xs font-black tracking-widest mt-1 uppercase italic">
+          TARGET: 2 MAY 2027 | MISSION COMMAND CENTER
+        </p>
+      </div>
+    </div>
+    <div class="mt-4 md:mt-0 text-right relative z-10">
+      <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold block">Active System Date</span>
+      <span id="nav-display-date" class="text-sm font-bold text-yellow-400"></span>
+    </div>
+  </div>
+</header>
+
+<!-- Main Dashboard Grid -->
+<main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+  <!-- LEFT COLUMN -->
+  <section class="lg:col-span-5 space-y-6">
+
+    <!-- Countdown Card -->
+    <div class="glass rounded-3xl p-6 border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/5">
+      <div class="text-center mb-6">
+        <span class="inline-block bg-cyan-500/10 border border-cyan-400 text-cyan-400 px-4 py-1.5 rounded-full text-[11px] font-bold tracking-[3px] uppercase mb-3">
+          NEET UG 2027 TARGET
+        </span>
+        <h2 class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">
+          MISSION: AIIMS DELHI
+        </h2>
+        <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">May 2, 2027 • 02:00 PM</p>
+      </div>
+
+      <div class="mb-6">
+        <h4 class="text-[10px] text-slate-400 uppercase tracking-[2px] font-bold mb-3">🗓️ Slot 1: Absolute Calendar Balance</h4>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
+            <div id="absMonths" class="text-2xl font-bold neon-number">00</div>
+            <div class="text-[9px] uppercase text-slate-400 mt-1">Months</div>
+          </div>
+          <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
+            <div id="absWeeks" class="text-2xl font-bold neon-number">00</div>
+            <div class="text-[9px] uppercase text-slate-400 mt-1">Weeks</div>
+          </div>
+          <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
+            <div id="absDays" class="text-2xl font-bold neon-number">00</div>
+            <div class="text-[9px] uppercase text-slate-400 mt-1">Days</div>
+          </div>
         </div>
-    </header>
+      </div>
 
-    <!-- Main 2-Column Split: Left (Countdown) & Right (Practice Tracker) -->
-    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- ================= LEFT COLUMN: MISSION AIIMS COUNTDOWN ================= -->
-        <section class="lg:col-span-5 space-y-6">
-            <div class="glass rounded-3xl p-6 border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/5">
-                <div class="text-center mb-6">
-                    <span class="inline-block bg-cyan-500/10 border border-cyan-400 text-cyan-400 px-4 py-1.5 rounded-full text-[11px] font-bold tracking-[3px] uppercase mb-3">
-                        NEET UG 2027 TARGET
-                    </span>
-                    <h2 class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">
-                        MISSION: AIIMS DELHI
-                    </h2>
-                    <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">May 2, 2027 • 02:00 PM</p>
-                </div>
+      <div class="mb-6">
+        <h4 class="text-[10px] text-slate-400 uppercase tracking-[2px] font-bold mb-3">⏱️ Slot 2: Total Running Time Left</h4>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
+            <div id="runningHours" class="text-2xl font-bold neon-number">0000</div>
+            <div class="text-[9px] uppercase text-slate-400 mt-1">Total Hours</div>
+          </div>
+          <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
+            <div id="clockMinutes" class="text-2xl font-bold neon-number">00</div>
+            <div class="text-[9px] uppercase text-slate-400 mt-1">Minutes</div>
+          </div>
+          <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
+            <div id="clockSeconds" class="text-2xl font-bold neon-number">00</div>
+            <div class="text-[9px] uppercase text-slate-400 mt-1">Seconds</div>
+          </div>
+        </div>
+      </div>
 
-                <!-- Slot 1: Absolute Calendar Balance -->
-                <div class="mb-6">
-                    <h4 class="text-[10px] text-slate-400 uppercase tracking-[2px] font-bold mb-3 flex items-center gap-1.5">
-                        <span>🗓️</span> Slot 1: Absolute Calendar Balance
-                    </h4>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
-                            <div id="absMonths" class="text-2xl font-bold neon-number">00</div>
-                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1 font-semibold">Months</div>
-                        </div>
-                        <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
-                            <div id="absWeeks" class="text-2xl font-bold neon-number">00</div>
-                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1 font-semibold">Weeks</div>
-                        </div>
-                        <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
-                            <div id="absDays" class="text-2xl font-bold neon-number">00</div>
-                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1 font-semibold">Days</div>
-                        </div>
-                    </div>
-                </div>
+      <button onclick="initializeSystem()" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black py-3 rounded-xl transition-all tracking-wider text-xs uppercase">
+        ⚡ ACTIVATE HOURLY ALERTS
+      </button>
+      <p class="text-[10px] text-slate-500 mt-2 text-center">
+        Hourly alerts require notification permission and a separately configured service worker.
+      </p>
+    </div>
 
-                <!-- Slot 2: Total Running Time Left -->
-                <div class="mb-6">
-                    <h4 class="text-[10px] text-slate-400 uppercase tracking-[2px] font-bold mb-3 flex items-center gap-1.5">
-                        <span>⏱️</span> Slot 2: Total Running Time Left
-                    </h4>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
-                            <div id="runningHours" class="text-2xl font-bold neon-number">0000</div>
-                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1 font-semibold">Total Hours</div>
-                        </div>
-                        <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
-                            <div id="clockMinutes" class="text-2xl font-bold neon-number">00</div>
-                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1 font-semibold">Minutes</div>
-                        </div>
-                        <div class="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
-                            <div id="clockSeconds" class="text-2xl font-bold neon-number">00</div>
-                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1 font-semibold">Seconds</div>
-                        </div>
-                    </div>
-                </div>
+    <!-- Practice Performance Card (100% Real Data Auto-Synced) -->
+    <div class="glass rounded-3xl p-6 border border-blue-500/30">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xs font-bold uppercase text-blue-400 tracking-[0.3em] italic">PRACTICE PERFORMANCE</h2>
+          <p class="text-[10px] text-slate-500 mt-1">100% real data · Auto-counted from Start → Stop laps</p>
+        </div>
+        <span class="text-xl">⏱️</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="stat-card">
+          <div class="small-label">Total Questions</div>
+          <div id="dashQuestions" class="text-2xl font-black mt-2 text-white">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="small-label">Total Practice Time</div>
+          <div id="dashTime" class="text-xl font-black mt-2 text-cyan-400">00:00:00</div>
+        </div>
+        <div class="stat-card">
+          <div class="small-label">Average / Question</div>
+          <div id="dashAvg" class="text-xl font-black mt-2 text-yellow-400">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="small-label">Solved Today</div>
+          <div id="dashToday" class="text-2xl font-black mt-2 text-emerald-400">0</div>
+        </div>
+      </div>
+      <button onclick="openPractice()" class="w-full mt-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black py-4 rounded-xl tracking-wider text-xs uppercase shadow-lg shadow-blue-500/20 transition-all">
+        ⏱ OPEN QUESTION PRACTICE STOPWATCH
+      </button>
+    </div>
 
-                <!-- Action Button -->
-                <button onclick="initializeSystem()" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black py-3 rounded-xl transition-all tracking-wider text-xs uppercase shadow-lg shadow-cyan-400/20 active:scale-95">
-                    ⚡ ACTIVATE HOURLY ALERTS
-                </button>
-            </div>
-        </section>
+  </section>
 
-        <!-- ================= RIGHT COLUMN: MCQ TRACKER & ANALYTICS ================= -->
-        <section class="lg:col-span-7 space-y-6">
-            
-            <!-- Manzil Meter -->
-            <div class="glass rounded-3xl p-6 border-b-4 border-blue-600">
-                <div class="flex justify-between items-end mb-1">
-                    <h2 class="text-xs font-bold uppercase text-blue-400 tracking-[0.3em] italic">MANZIL METER</h2>
-                    <div class="text-right">
-                        <span id="total-mcq-display" class="text-2xl font-black text-white italic tracking-tighter">0</span>
-                        <span class="text-xs font-bold text-slate-500 uppercase"> / 30,000</span>
-                    </div>
-                </div>
-                <div class="road-path">
-                    <img src="mohit.png" id="mohit-walker" class="avatar-mohit" style="left: 0%" alt="Mohit" onerror="this.src='https://via.placeholder.com/44/3b82f6/ffffff?text=M'">
-                    <img src="aiimsmohit.png" class="aiims-dest" alt="Goal" onerror="this.src='https://via.placeholder.com/70/eab308/ffffff?text=AIIMS'">
-                </div>
-                <div class="flex justify-between mt-3 text-[10px] font-black uppercase tracking-widest">
-                    <span id="manzil-percent" class="text-yellow-500 bg-yellow-500/10 px-3 py-1 rounded-full">0.0% Journey Completed</span>
-                </div>
-            </div>
+  <!-- RIGHT COLUMN -->
+  <section class="lg:col-span-7 space-y-6">
 
-            <!-- Subject Tabs, Calendar & Logger -->
-            <div class="glass rounded-3xl p-6">
-                <div class="flex flex-wrap items-center justify-between mb-6 gap-3">
-                    <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
-                        <button onclick="setSubject('physics')" id="tab-physics" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all">Physics</button>
-                        <button onclick="setSubject('chemistry')" id="tab-chemistry" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all">Chemistry</button>
-                        <button onclick="setSubject('biology')" id="tab-biology" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all">Biology</button>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <button onclick="changeMonth(-1)" class="p-2 text-slate-400 hover:text-white transition-colors">←</button>
-                        <span id="month-display" class="text-xs font-black uppercase tracking-[0.2em] text-yellow-500"></span>
-                        <button onclick="changeMonth(1)" class="p-2 text-slate-400 hover:text-white transition-colors">→</button>
-                    </div>
-                </div>
-                
-                <div id="calendar-days" class="calendar-grid mb-6"></div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 bg-white/5 rounded-2xl border border-white/10">
-                    <div>
-                        <div class="flex justify-between items-center ml-1">
-                            <label class="text-[9px] uppercase font-bold text-slate-500 italic">Active Date</label>
-                            <button onclick="deleteSelectedDayData()" class="text-[9px] text-red-400 hover:underline">Reset Day</button>
-                        </div>
-                        <div id="active-date-box" class="bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-2 text-xs text-blue-400 font-bold mt-1"></div>
-                    </div>
-                    <div class="flex gap-2 items-end">
-                        <div class="flex-1">
-                            <label class="text-[9px] uppercase font-bold text-slate-500 ml-1 italic">MCQ Count</label>
-                            <input type="number" id="log-count" placeholder="0" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-xs outline-none focus:border-yellow-500 mt-1">
-                        </div>
-                        <button onclick="saveDailyData()" class="bg-yellow-600 hover:bg-yellow-500 text-slate-900 font-black px-5 py-2 rounded-xl transition-all text-xs uppercase">Log</button>
-                    </div>
-                </div>
-            </div>
+    <!-- Manzil Meter Card -->
+    <div class="glass rounded-3xl p-6 border-b-4 border-blue-600">
+      <div class="flex justify-between items-end mb-1">
+        <div>
+          <h2 class="text-xs font-bold uppercase text-blue-400 tracking-[0.3em] italic">MANZIL METER</h2>
+          <p class="text-[10px] text-slate-500 mt-0.5">Live auto-sync from Physics + Chemistry + Biology laps</p>
+        </div>
+        <div class="text-right">
+          <span id="total-mcq-display" class="text-2xl font-black text-white italic tracking-tighter">0</span>
+          <span class="text-xs font-bold text-slate-500 uppercase"> / 30,000</span>
+        </div>
+      </div>
 
-            <!-- Analysis Chart -->
-            <div class="glass rounded-3xl p-6 h-72">
-                <canvas id="analysisChart"></canvas>
-            </div>
+      <div class="road-path">
+        <img
+          src="mohit.png"
+          id="mohit-walker"
+          class="avatar-mohit"
+          style="left: 0%"
+          alt="Mohit"
+          onerror="this.onerror=null;this.src='https://placehold.co/44x44/2563eb/ffffff?text=M';"
+        >
+        <img
+          src="aiimsmohit.png"
+          class="aiims-dest"
+          alt="AIIMS Goal"
+          onerror="this.onerror=null;this.src='https://placehold.co/70x70/ca8a04/020617?text=AIIMS';"
+        >
+      </div>
 
-        </section>
-    </main>
+      <div class="flex justify-between items-center mt-3 text-[10px] font-black uppercase tracking-widest">
+        <span id="manzil-percent" class="text-yellow-500 bg-yellow-500/10 px-3 py-1 rounded-full">0.0% Journey Completed</span>
+        <span id="manzil-remaining" class="text-slate-400">30,000 Remaining</span>
+      </div>
 
-    <script>
-        /* ---------------- COUNTDOWN ENGINE ---------------- */
-        const targetDate = new Date("May 2, 2027 14:00:00").getTime();
+      <!-- 3-Column Real-Data Subject Breakdown -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 pt-4 border-t border-white/10">
+        <div class="rounded-2xl bg-white/[0.03] border border-blue-500/20 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black uppercase tracking-wider text-blue-400">⚡ Physics</span>
+            <span id="manzil-phy-count" class="text-lg font-black text-white">0</span>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-1">All 29 Physics chapters</p>
+        </div>
 
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js')
-                .then(reg => {
-                    console.log('SW Registered');
-                    reg.update();
-                })
-                .catch(err => console.error('SW Registration Failed:', err));
+        <div class="rounded-2xl bg-white/[0.03] border border-yellow-500/20 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black uppercase tracking-wider text-yellow-400">🧪 Chemistry</span>
+            <span id="manzil-chem-count" class="text-lg font-black text-white">0</span>
+          </div>
+          <p id="manzil-chem-sub" class="text-[10px] text-slate-400 mt-1">Phy: 0 · Inorg: 0 · Org: 0</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/[0.03] border border-emerald-500/20 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">🧬 Biology</span>
+            <span id="manzil-bio-count" class="text-lg font-black text-white">0</span>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-1">All 32 Biology chapters</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Calendar (100% Auto-Synced, Zero Manual Input) -->
+    <div class="glass rounded-3xl p-6">
+      <div class="flex flex-wrap items-center justify-between mb-5 gap-3">
+        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button onclick="setSubject('physics')" id="tab-physics" class="subject-tab">Physics</button>
+          <button onclick="setSubject('chemistry')" id="tab-chemistry" class="subject-tab">Chemistry</button>
+          <button onclick="setSubject('biology')" id="tab-biology" class="subject-tab">Biology</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="changeMonth(-1)" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-white/5" aria-label="Previous Month">←</button>
+          <span id="month-display" class="text-xs font-black uppercase tracking-[0.2em] text-yellow-500 min-w-[96px] text-center"></span>
+          <button onclick="changeMonth(1)" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-white/5" aria-label="Next Month">→</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-7 gap-1 mb-2 text-center text-[9px] text-slate-500 font-bold uppercase">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="calendar-days" class="calendar-grid mb-5"></div>
+
+      <!-- Color Legend -->
+      <div class="flex flex-wrap items-center gap-4 text-[10px] text-slate-400 mb-4 px-1">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-blue-600 inline-block"></span> 1–49 Qs</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-yellow-500 inline-block"></span> 50–99 Qs</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></span> 100+ Qs</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded border border-yellow-400 inline-block"></span> Today</span>
+      </div>
+
+      <!-- Selected Day Auto-Sync Summary Panel -->
+      <div class="p-4 bg-white/[0.04] rounded-2xl border border-white/10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[9px] uppercase font-bold text-slate-500 tracking-wider block">Selected Day Auto-Sync Summary</span>
+            <div id="active-date-box" class="text-sm text-blue-400 font-black mt-0.5"></div>
+          </div>
+          <div class="text-right">
+            <span id="selected-day-count" class="text-lg font-black text-white">0 Questions</span>
+            <span id="selected-day-time" class="block text-[10px] text-cyan-400 font-semibold">00:00:00 total time</span>
+          </div>
+        </div>
+
+        <!-- Chemistry Sub-Breakdown (visible only on Chemistry tab) -->
+        <div id="selected-day-chem-breakdown" class="hidden grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+          <div class="bg-slate-950/60 rounded-xl p-2 border border-white/5">
+            <div class="text-[9px] uppercase text-slate-400 font-bold">Physical</div>
+            <div id="day-chem-phy" class="text-xs font-black text-yellow-400 mt-0.5">0 Qs</div>
+          </div>
+          <div class="bg-slate-950/60 rounded-xl p-2 border border-white/5">
+            <div class="text-[9px] uppercase text-slate-400 font-bold">Inorganic</div>
+            <div id="day-chem-inorg" class="text-xs font-black text-yellow-400 mt-0.5">0 Qs</div>
+          </div>
+          <div class="bg-slate-950/60 rounded-xl p-2 border border-white/5">
+            <div class="text-[9px] uppercase text-slate-400 font-bold">Organic</div>
+            <div id="day-chem-org" class="text-xs font-black text-yellow-400 mt-0.5">0 Qs</div>
+          </div>
+        </div>
+
+        <!-- Chapters Practiced on Selected Date -->
+        <div id="selected-day-chapters" class="pt-2 border-t border-white/10 space-y-1.5 text-xs text-slate-400">
+          No questions practiced on this date yet.
+        </div>
+
+        <p class="text-[10px] text-slate-500 pt-1">
+          ⚡ 100% Automatic Sync: Every Start → Stop lap in the Stopwatch automatically updates this calendar day-by-day. No manual entry needed.
+        </p>
+      </div>
+    </div>
+
+    <!-- Monthly Bar Chart -->
+    <div class="glass rounded-3xl p-6 h-72">
+      <canvas id="analysisChart"></canvas>
+    </div>
+
+    <!-- Recent Practice Laps / Sessions -->
+    <div class="glass rounded-3xl p-6">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <h3 class="text-xs font-black tracking-widest uppercase">Recent Practice Laps</h3>
+        <button onclick="openPractice()" class="text-[10px] text-cyan-400 hover:text-cyan-300 font-bold">OPEN STOPWATCH →</button>
+      </div>
+      <div id="recentSessions" class="space-y-2 text-xs text-slate-400">
+        No stopwatch laps recorded yet. Start practicing to see real-time records!
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- Integrated Stopwatch Overlay Modal -->
+<div id="practiceModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="flex items-start justify-between gap-4 mb-6">
+      <div>
+        <p class="text-[10px] tracking-[3px] text-cyan-400 font-black uppercase">Auto-Lap Practice Module</p>
+        <h2 class="text-2xl font-black mt-1">QUESTION PRACTICE STOPWATCH</h2>
+        <p class="text-xs text-slate-400 mt-1">1 Start → Stop = 1 Question automatically saved & synced across the entire dashboard.</p>
+      </div>
+      <button onclick="closePractice()" class="text-slate-400 hover:text-white text-2xl leading-none p-1" aria-label="Close">×</button>
+    </div>
+
+    <!-- Step 1 & 2: Subject & Chapter Picker -->
+    <div id="practiceChoose">
+      <h3 class="text-sm font-bold mb-3">1. Choose subject</h3>
+      <div id="practiceSubjectGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-6"></div>
+
+      <div id="practiceChapterPicker" class="hidden">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="practiceChapterHeading" class="text-sm font-bold">2. Choose chapter</h3>
+          <button onclick="backToPracticeSubjects()" class="text-xs text-cyan-400 hover:text-cyan-300 font-bold">← SUBJECTS</button>
+        </div>
+        <div id="practiceChapterList" class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Active Stopwatch Panel -->
+    <div id="practiceTimerPanel" class="hidden">
+      <button onclick="backToPracticeChapters()" id="practiceBack" class="text-xs text-slate-400 hover:text-white mb-4 inline-block">
+        ← BACK TO CHAPTERS
+      </button>
+
+      <div class="rounded-2xl border border-cyan-500/30 bg-slate-950/75 p-5 md:p-8 text-center">
+        <div id="practiceSubjectLabel" class="text-[10px] tracking-[3px] font-black text-cyan-400 uppercase"></div>
+        <h3 id="practiceChapterLabel" class="text-base md:text-lg font-semibold mt-2"></h3>
+        <div id="nextSessionBadge" class="inline-block mt-2 mb-5 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-[10px] font-black tracking-widest text-yellow-400 uppercase">
+          Ready for Session #1 (Lap 1)
+        </div>
+
+        <div id="practiceTimer" class="timer-display">00:00:00.000</div>
+
+        <div id="practiceStatus" class="text-xs text-slate-400 mt-3 min-h-[18px]">
+          Press START or Spacebar to begin timing this question
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mt-6">
+          <button id="practiceStart" onclick="startPracticeTimer()" class="action-btn bg-white hover:bg-slate-200 text-slate-950 min-w-40">
+            ▶ START
+          </button>
+          <button id="practiceStop" onclick="stopPracticeTimer()" class="action-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 min-w-44 hidden">
+            ■ STOP & AUTO-SAVE
+          </button>
+          <button id="practiceCancel" onclick="cancelPracticeTimer()" class="action-btn bg-slate-800 hover:bg-red-600/80 text-slate-200 hidden">
+            ✕ CANCEL
+          </button>
+        </div>
+
+        <p class="text-[10px] text-slate-500 mt-5">
+          Spacebar starts/stops instantly. Every Stop automatically logs 1 question & syncs your Manzil Meter + Calendar.
+        </p>
+      </div>
+
+      <!-- Chapter Live Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">
+        <div class="stat-card">
+          <div class="small-label">Questions Solved</div>
+          <div id="chapterQuestions" class="text-xl font-black mt-2 text-white">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="small-label">Total Practice</div>
+          <div id="chapterTotal" class="text-lg font-bold mt-2 text-cyan-400">00:00:00</div>
+        </div>
+        <div class="stat-card">
+          <div class="small-label">Average / Question</div>
+          <div id="chapterAverage" class="text-lg font-bold mt-2 text-yellow-400">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="small-label">Solved Today</div>
+          <div id="chapterToday" class="text-xl font-black mt-2 text-emerald-400">0</div>
+        </div>
+      </div>
+
+      <!-- Chapter Time Records -->
+      <div class="mt-5">
+        <div class="flex justify-between items-center mb-3">
+          <h4 class="text-xs font-black tracking-widest uppercase">Chapter Time Records (Laps)</h4>
+          <button onclick="exportPracticeCSV()" class="text-[10px] text-cyan-400 hover:text-cyan-300 font-bold">EXPORT CSV</button>
+        </div>
+        <div id="chapterHistory" class="space-y-2 text-xs text-slate-400 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Confirmation Dialog Modal (Replaces native confirm()) -->
+<div id="confirmModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[80] hidden items-center justify-center p-4">
+  <div class="bg-[#0b172d] border border-white/15 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+    <h3 id="confirmTitle" class="text-base font-black text-white">Confirm Action</h3>
+    <p id="confirmMessage" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+    <div class="flex justify-end gap-2 mt-6">
+      <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">Cancel</button>
+      <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-xs font-black bg-red-500 hover:bg-red-400 text-white">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======================== CONFIGURATION & SYLLABUS ======================== */
+const TARGET_DATE = new Date(2027, 4, 2, 14, 0, 0).getTime(); // May 2, 2027 02:00 PM
+const TOTAL_GOAL = 30000;
+const LAPS_STORAGE_KEY = 'neetQuestionPracticeLaps_v2';
+
+const SUBJECT_META = [
+  { name: 'Physics', icon: '⚡' },
+  { name: 'Biology', icon: '🧬' },
+  { name: 'Organic Chemistry', icon: '🧪' },
+  { name: 'Physical Chemistry', icon: '⚗️' },
+  { name: 'Inorganic Chemistry', icon: '🧫' }
+];
+
+const chapters = {
+  Physics: [
+    "Class 11 — Units and Measurements",
+    "Class 11 — Motion in a Straight Line",
+    "Class 11 — Motion in a Plane",
+    "Class 11 — Laws of Motion",
+    "Class 11 — Work, Energy and Power",
+    "Class 11 — System of Particles and Rotational Motion",
+    "Class 11 — Gravitation",
+    "Class 11 — Mechanical Properties of Solids",
+    "Class 11 — Mechanical Properties of Fluids",
+    "Class 11 — Thermal Properties of Matter",
+    "Class 11 — Thermodynamics",
+    "Class 11 — Kinetic Theory",
+    "Class 11 — Oscillations",
+    "Class 11 — Waves",
+    "Class 11 — Vectors",
+    "Class 12 — Electric Charges and Fields",
+    "Class 12 — Electrostatic Potential and Capacitance",
+    "Class 12 — Current Electricity",
+    "Class 12 — Moving Charges and Magnetism",
+    "Class 12 — Magnetism and Matter",
+    "Class 12 — Electromagnetic Induction",
+    "Class 12 — Alternating Current",
+    "Class 12 — Electromagnetic Waves",
+    "Class 12 — Ray Optics and Optical Instruments",
+    "Class 12 — Wave Optics",
+    "Class 12 — Dual Nature of Radiation and Matter",
+    "Class 12 — Atoms",
+    "Class 12 — Nuclei",
+    "Class 12 — Semiconductor Electronics: Materials, Devices and Simple Circuits"
+  ],
+  Biology: [
+    "Class 11 — Cell: The Unit of Life",
+    "Class 12 — Reproductive Health",
+    "Class 12 — Principles of Inheritance and Variation",
+    "Class 11 — Breathing and Exchange of Gases",
+    "Class 11 — Structural Organisation in Animals",
+    "Class 12 — Sexual Reproduction in Flowering Plants",
+    "Class 12 — Human Reproduction",
+    "Class 12 — Molecular Basis of Inheritance",
+    "Class 12 — Evolution",
+    "Class 12 — Human Health and Diseases",
+    "Class 12 — Ecosystem",
+    "Class 12 — Biodiversity and Its Conservation",
+    "Class 11 — Biomolecules",
+    "Class 11 — Cell Cycle and Cell Division",
+    "Class 12 — Microbes in Human Welfare",
+    "Class 12 — Biotechnology: Principles and Processes",
+    "Class 12 — Biotechnology and its Applications",
+    "Class 11 — The Living World",
+    "Class 11 — Biological Classification",
+    "Class 12 — Organisms and Populations",
+    "Class 11 — Plant Kingdom",
+    "Class 11 — Morphology of Flowering Plants",
+    "Class 11 — Anatomy of Flowering Plants",
+    "Class 11 — Animal Kingdom",
+    "Class 11 — Body Fluids and Circulation",
+    "Class 11 — Excretory Products and their Elimination",
+    "Class 11 — Locomotion and Movement",
+    "Class 11 — Neural Control and Coordination",
+    "Class 11 — Chemical Coordination and Integration",
+    "Class 11 — Photosynthesis in Higher Plants",
+    "Class 11 — Respiration in Plants",
+    "Class 11 — Plant Growth and Development"
+  ],
+  "Organic Chemistry": [
+    "Class 11 — Organic Chemistry: Some Basic Principles and Techniques",
+    "Class 11 — Hydrocarbons and Optical Isomerism",
+    "Class 12 — Haloalkanes and Haloarenes",
+    "Class 12 — Alcohols, Phenols and Ethers",
+    "Class 12 — Aldehydes, Ketones and Carboxylic Acids",
+    "Class 12 — Amines",
+    "Class 12 — Biomolecules"
+  ],
+  "Physical Chemistry": [
+    "Class 11 — Some Basic Concepts of Chemistry",
+    "Class 11 — Solutions",
+    "Class 11 — Redox Reactions",
+    "Class 11 — Thermodynamics",
+    "Class 12 — Equilibrium",
+    "Class 12 — Electrochemistry",
+    "Class 12 — Chemical Kinetics",
+    "Class 11 — Structure of Atom"
+  ],
+  "Inorganic Chemistry": [
+    "Class 11 — Classification of Elements and Periodicity in Properties",
+    "Class 11 — Chemical Bonding and Molecular Structure",
+    "Class 12 — d- and f-Block Elements",
+    "Class 12 — Coordination Compounds",
+    "Class 12 — Salt Analysis"
+  ]
+};
+
+/* ======================== SINGLE SOURCE OF TRUTH ======================== */
+function loadLaps() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LAPS_STORAGE_KEY));
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+let laps = loadLaps();
+let currentSubjectTab = 'physics'; // 'physics' | 'chemistry' | 'biology'
+let selectedDate = localDateKey(new Date());
+let viewMonthDate = new Date();
+let chart = null;
+
+// Stopwatch state
+let practiceSubject = '';
+let practiceChapter = '';
+let timerRunning = false;
+let timerStartedAt = 0;
+let timerElapsed = 0;
+let timerInterval = null;
+
+// Custom confirm callback
+let confirmCallback = null;
+
+function saveLaps() {
+  try {
+    localStorage.setItem(LAPS_STORAGE_KEY, JSON.stringify(laps));
+  } catch (err) {
+    showToast('Unable to save data to localStorage.', 'error');
+  }
+}
+
+/* ======================== UTILITIES ======================== */
+function localDateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function formatDuration(ms, withMs = false) {
+  ms = Math.max(0, Number(ms) || 0);
+  const h = Math.floor(ms / 3600000);
+  const m = Math.floor(ms / 60000) % 60;
+  const s = Math.floor(ms / 1000) % 60;
+  const base = [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+  return withMs ? `${base}.${String(Math.floor(ms % 1000)).padStart(3, '0')}` : base;
+}
+
+function formatAvgSeconds(totalMs, count) {
+  if (!count) return '--';
+  const avgSec = (totalMs / count) / 1000;
+  if (avgSec >= 60) {
+    const mins = Math.floor(avgSec / 60);
+    const secs = (avgSec % 60).toFixed(1);
+    return `${mins}m ${secs}s`;
+  }
+  return `${avgSec.toFixed(1)} sec`;
+}
+
+function mainCategoryOf(subject) {
+  if (subject === 'Physics') return 'physics';
+  if (subject === 'Biology') return 'biology';
+  return 'chemistry'; // Physical Chemistry, Inorganic Chemistry, Organic Chemistry
+}
+
+/* ======================== TOAST & CUSTOM CONFIRM ======================== */
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  const styles = {
+    success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+    error: 'bg-red-950/95 border-red-500/50 text-red-200',
+    info: 'bg-slate-900/95 border-cyan-500/50 text-cyan-100'
+  };
+  el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-semibold shadow-xl transition-all duration-300 ${styles[type] || styles.info}`;
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    setTimeout(() => el.remove(), 300);
+  }, 3200);
+}
+
+function openConfirm(title, message, onConfirm) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMessage').textContent = message;
+  confirmCallback = onConfirm;
+  const modal = document.getElementById('confirmModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeConfirm() {
+  const modal = document.getElementById('confirmModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  confirmCallback = null;
+}
+
+document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+document.getElementById('confirmOkBtn').addEventListener('click', () => {
+  const cb = confirmCallback;
+  closeConfirm();
+  if (typeof cb === 'function') cb();
+});
+
+/* ======================== LIVE COUNTDOWN ======================== */
+function updateLiveCounters() {
+  const diff = TARGET_DATE - Date.now();
+  if (diff <= 0) {
+    ['absMonths', 'absWeeks', 'absDays', 'runningHours', 'clockMinutes', 'clockSeconds']
+      .forEach(id => document.getElementById(id).textContent = '00');
+    return;
+  }
+  const totalSeconds = Math.floor(diff / 1000);
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  const totalHours = Math.floor(totalMinutes / 60);
+  const totalDays = Math.floor(totalHours / 24);
+
+  document.getElementById('absMonths').textContent = String(Math.floor(totalDays / 30.44)).padStart(2, '0');
+  document.getElementById('absWeeks').textContent = String(Math.floor(totalDays / 7)).padStart(2, '0');
+  document.getElementById('absDays').textContent = String(totalDays).padStart(2, '0');
+  document.getElementById('runningHours').textContent = totalHours.toLocaleString();
+  document.getElementById('clockMinutes').textContent = String(totalMinutes % 60).padStart(2, '0');
+  document.getElementById('clockSeconds').textContent = String(totalSeconds % 60).padStart(2, '0');
+}
+
+function initializeSystem() {
+  if (!('Notification' in window)) {
+    showToast('This browser does not support desktop notifications.', 'error');
+    return;
+  }
+  Notification.requestPermission().then(p => {
+    if (p === 'granted') {
+      showToast('Notifications permitted! Configure a service worker on your host for recurring hourly alerts.', 'success');
+    } else {
+      showToast('Please allow notification access to enable alerts.', 'info');
+    }
+  });
+}
+
+/* ======================== DASHBOARD FULL AUTO-SYNC ======================== */
+function syncAllUI() {
+  refreshDashboard();
+  renderCalendar();
+  if (!document.getElementById('practiceModal').classList.contains('hidden')) {
+    renderPracticeSubjectGrid();
+    if (!document.getElementById('practiceChapterPicker').classList.contains('hidden') && practiceSubject) {
+      renderPracticeChapterList(practiceSubject);
+    }
+    if (!document.getElementById('practiceTimerPanel').classList.contains('hidden') && practiceSubject && practiceChapter) {
+      renderChapterStats();
+    }
+  }
+}
+
+function refreshDashboard() {
+  const todayKey = localDateKey(new Date());
+
+  const totalQuestions = laps.length;
+  const totalMs = laps.reduce((sum, l) => sum + (Number(l.duration) || 0), 0);
+  const todayCount = laps.filter(l => l.dateKey === todayKey).length;
+
+  // Subject totals
+  let phyCount = 0;
+  let bioCount = 0;
+  let chemPhy = 0;
+  let chemInorg = 0;
+  let chemOrg = 0;
+
+  for (const lap of laps) {
+    if (lap.subject === 'Physics') phyCount++;
+    else if (lap.subject === 'Biology') bioCount++;
+    else if (lap.subject === 'Physical Chemistry') chemPhy++;
+    else if (lap.subject === 'Inorganic Chemistry') chemInorg++;
+    else if (lap.subject === 'Organic Chemistry') chemOrg++;
+  }
+  const chemTotal = chemPhy + chemInorg + chemOrg;
+
+  // Practice Performance Card
+  document.getElementById('dashQuestions').textContent = totalQuestions.toLocaleString();
+  document.getElementById('dashTime').textContent = formatDuration(totalMs);
+  document.getElementById('dashAvg').textContent = formatAvgSeconds(totalMs, totalQuestions);
+  document.getElementById('dashToday').textContent = todayCount.toLocaleString();
+
+  // Manzil Meter Card
+  document.getElementById('total-mcq-display').textContent = totalQuestions.toLocaleString();
+  const pct = Math.min((totalQuestions / TOTAL_GOAL) * 100, 100);
+  document.getElementById('manzil-percent').textContent = `${pct.toFixed(2)}% Journey Completed`;
+  document.getElementById('manzil-remaining').textContent = `${Math.max(0, TOTAL_GOAL - totalQuestions).toLocaleString()} Remaining`;
+  document.getElementById('mohit-walker').style.left = `${pct * 0.88}%`;
+
+  // Manzil Meter 3-Column Breakdown
+  document.getElementById('manzil-phy-count').textContent = phyCount.toLocaleString();
+  document.getElementById('manzil-chem-count').textContent = chemTotal.toLocaleString();
+  document.getElementById('manzil-chem-sub').textContent = `Phy: ${chemPhy} · Inorg: ${chemInorg} · Org: ${chemOrg}`;
+  document.getElementById('manzil-bio-count').textContent = bioCount.toLocaleString();
+
+  renderRecentLaps();
+}
+
+function renderRecentLaps() {
+  const host = document.getElementById('recentSessions');
+  if (!laps.length) {
+    host.textContent = 'No stopwatch laps recorded yet. Start practicing to see real-time records!';
+    return;
+  }
+
+  // Compute per-chapter session index for display
+  const chapterIndexMap = new Map();
+  const enriched = laps.map(lap => {
+    const key = `${lap.subject}|||${lap.chapter}`;
+    const num = (chapterIndexMap.get(key) || 0) + 1;
+    chapterIndexMap.set(key, num);
+    return { ...lap, sessionNum: num };
+  });
+
+  const latest = enriched.slice().sort((a, b) => b.timestamp - a.timestamp).slice(0, 6);
+  host.innerHTML = latest.map(r => `
+    <div class="flex flex-wrap justify-between items-center gap-2 rounded-xl bg-white/[0.04] border border-white/5 p-3">
+      <div>
+        <div class="text-white font-bold">
+          ${escapeHTML(r.subject)} · <span class="text-slate-300 font-semibold">${escapeHTML(r.chapter)}</span>
+        </div>
+        <div class="text-slate-500 mt-0.5 text-[11px]">
+          Session ${r.sessionNum} (Lap ${r.sessionNum}) · ${escapeHTML(r.date)}
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="text-cyan-400 font-black font-mono">${formatDuration(r.duration, true)}</div>
+        <div class="text-[10px] text-emerald-400 font-bold">+1 Question</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ======================== SUBJECT CALENDAR (AUTO-SYNCED) ======================== */
+function setSubject(s) {
+  currentSubjectTab = s;
+  ['physics', 'chemistry', 'biology'].forEach(sub => {
+    document.getElementById('tab-' + sub).classList.toggle('active', sub === s);
+  });
+  renderCalendar();
+}
+
+function getDailyMapForSubject(subjectTab) {
+  const map = {};
+  for (const lap of laps) {
+    if (mainCategoryOf(lap.subject) === subjectTab) {
+      map[lap.dateKey] = (map[lap.dateKey] || 0) + 1;
+    }
+  }
+  return map;
+}
+
+function renderCalendar() {
+  const y = viewMonthDate.getFullYear();
+  const m = viewMonthDate.getMonth();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const firstDay = new Date(y, m, 1).getDay();
+
+  document.getElementById('month-display').textContent = viewMonthDate.toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric'
+  });
+
+  const dailyCounts = getDailyMapForSubject(currentSubjectTab);
+  const container = document.getElementById('calendar-days');
+  container.innerHTML = '';
+
+  for (let i = 0; i < firstDay; i++) {
+    container.appendChild(document.createElement('div'));
+  }
+
+  const today = localDateKey(new Date());
+  const scores = [];
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const count = dailyCounts[key] || 0;
+    scores.push(count);
+
+    let color = 'bg-white/5 text-slate-400 border-transparent hover:bg-white/10';
+    if (count >= 100) color = 'bg-emerald-600 text-white border-emerald-400/40';
+    else if (count >= 50) color = 'bg-yellow-500 text-slate-950 font-bold border-yellow-300/60';
+    else if (count > 0) color = 'bg-blue-600 text-white border-blue-400/40';
+
+    const specialClasses = [];
+    if (key === today) specialClasses.push('today-sparkle');
+    if (key === selectedDate) specialClasses.push('selected-date');
+
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = `aspect-square flex flex-col items-center justify-center rounded-lg border cursor-pointer transition-all p-1 ${color} ${specialClasses.join(' ')}`;
+    cell.title = `${key}: ${count} question${count === 1 ? '' : 's'}`;
+    cell.onclick = () => selectDate(key);
+
+    const dayNum = document.createElement('span');
+    dayNum.className = 'text-[10px] sm:text-xs font-bold leading-none';
+    dayNum.textContent = d;
+    cell.appendChild(dayNum);
+
+    if (count > 0) {
+      const badge = document.createElement('span');
+      badge.className = 'text-[8px] sm:text-[9px] font-black mt-0.5 px-1 rounded bg-black/25 leading-tight';
+      badge.textContent = `${count}Q`;
+      cell.appendChild(badge);
+    }
+
+    container.appendChild(cell);
+  }
+
+  updateGraph(scores);
+  renderSelectedDaySummary();
+}
+
+function renderSelectedDaySummary() {
+  const today = localDateKey(new Date());
+  document.getElementById('active-date-box').textContent =
+    selectedDate === today ? `${selectedDate} (Today)` : selectedDate;
+
+  const dayLaps = laps.filter(
+    l => l.dateKey === selectedDate && mainCategoryOf(l.subject) === currentSubjectTab
+  );
+
+  const count = dayLaps.length;
+  const totalMs = dayLaps.reduce((s, l) => s + (Number(l.duration) || 0), 0);
+
+  document.getElementById('selected-day-count').textContent = `${count} Question${count === 1 ? '' : 's'}`;
+  document.getElementById('selected-day-time').textContent = `${formatDuration(totalMs)} total time`;
+
+  // Chemistry sub-breakdown for selected day
+  const chemBox = document.getElementById('selected-day-chem-breakdown');
+  if (currentSubjectTab === 'chemistry') {
+    chemBox.classList.remove('hidden');
+    chemBox.classList.add('grid');
+    const phy = dayLaps.filter(l => l.subject === 'Physical Chemistry').length;
+    const inorg = dayLaps.filter(l => l.subject === 'Inorganic Chemistry').length;
+    const org = dayLaps.filter(l => l.subject === 'Organic Chemistry').length;
+    document.getElementById('day-chem-phy').textContent = `${phy} Qs`;
+    document.getElementById('day-chem-inorg').textContent = `${inorg} Qs`;
+    document.getElementById('day-chem-org').textContent = `${org} Qs`;
+  } else {
+    chemBox.classList.add('hidden');
+    chemBox.classList.remove('grid');
+  }
+
+  // Chapter breakdown for selected day
+  const chContainer = document.getElementById('selected-day-chapters');
+  if (!dayLaps.length) {
+    chContainer.innerHTML = `<div class="text-slate-500">No ${currentSubjectTab} questions practiced on ${escapeHTML(selectedDate)} yet.</div>`;
+    return;
+  }
+
+  const byChapter = {};
+  for (const lap of dayLaps) {
+    const k = `${lap.subject} · ${lap.chapter}`;
+    if (!byChapter[k]) byChapter[k] = { count: 0, ms: 0 };
+    byChapter[k].count++;
+    byChapter[k].ms += Number(lap.duration) || 0;
+  }
+
+  chContainer.innerHTML = Object.entries(byChapter)
+    .sort((a, b) => b[1].count - a[1].count)
+    .map(([label, info]) => `
+      <div class="flex justify-between items-center gap-2 bg-slate-950/50 rounded-lg px-3 py-2 border border-white/5">
+        <span class="text-slate-200 font-medium truncate">${escapeHTML(label)}</span>
+        <span class="text-cyan-400 font-bold whitespace-nowrap">${info.count} Q${info.count === 1 ? '' : 's'} · ${formatDuration(info.ms)}</span>
+      </div>
+    `).join('');
+}
+
+function selectDate(key) {
+  selectedDate = key;
+  renderCalendar();
+}
+
+function changeMonth(delta) {
+  viewMonthDate.setMonth(viewMonthDate.getMonth() + delta);
+  renderCalendar();
+}
+
+function updateGraph(data) {
+  const ctx = document.getElementById('analysisChart').getContext('2d');
+  if (chart) chart.destroy();
+  const colors = {
+    physics: '#3b82f6',
+    chemistry: '#eab308',
+    biology: '#10b981'
+  };
+  chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: data.map((_, i) => i + 1),
+      datasets: [{
+        label: `${currentSubjectTab.toUpperCase()} Questions`,
+        data,
+        backgroundColor: colors[currentSubjectTab] || '#3b82f6',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#94a3b8', precision: 0 },
+          grid: { color: 'rgba(255,255,255,0.05)' }
+        },
+        x: {
+          ticks: { color: '#94a3b8' },
+          grid: { display: false }
         }
+      }
+    }
+  });
+}
 
-        function initializeSystem() {
-            if (!("Notification" in window)) {
-                alert("This browser does not support desktop notifications.");
-                return;
-            }
-            Notification.requestPermission().then(permission => {
-                if (permission === "granted") {
-                    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-                        navigator.serviceWorker.controller.postMessage({ action: 'startAutomation' });
-                        alert("System Synced! Live hourly updates are active.");
-                    } else {
-                        alert("System initialized! Please refresh the page once to link notifications.");
-                    }
-                } else {
-                    alert("Please allow notification access to enable hourly alerts.");
-                }
-            });
-        }
+/* ======================== PRACTICE STOPWATCH MODAL ======================== */
+function openPractice() {
+  document.getElementById('practiceModal').classList.remove('hidden');
+  document.getElementById('practiceChoose').classList.remove('hidden');
+  document.getElementById('practiceTimerPanel').classList.add('hidden');
+  document.getElementById('practiceChapterPicker').classList.add('hidden');
+  renderPracticeSubjectGrid();
+}
 
-        function updateLiveCounters() {
-            const now = new Date().getTime();
-            const diff = targetDate - now;
-            if (diff <= 0) return;
+function closePractice() {
+  if (timerRunning) {
+    showToast('Stop or Cancel your running question timer before closing.', 'info');
+    return;
+  }
+  document.getElementById('practiceModal').classList.add('hidden');
+}
 
-            const totalSeconds = Math.floor(diff / 1000);
-            const totalMinutes = Math.floor(totalSeconds / 60);
-            const totalHours = Math.floor(totalMinutes / 60);
-            const totalDays = Math.floor(totalHours / 24);
+function renderPracticeSubjectGrid() {
+  const grid = document.getElementById('practiceSubjectGrid');
+  grid.innerHTML = '';
 
-            const absMonths = Math.floor(totalDays / 30.44);
-            const absWeeks = Math.floor(totalDays / 7);
-            const absDays = totalDays;
+  SUBJECT_META.forEach(item => {
+    const count = laps.filter(l => l.subject === item.name).length;
+    const chCount = chapters[item.name].length;
+    const btn = document.createElement('button');
+    btn.className = 'chapter-btn';
+    btn.onclick = () => showPracticeChapters(item.name);
 
-            const clockMinutes = totalMinutes % 60;
-            const clockSeconds = totalSeconds % 60;
+    btn.innerHTML = `
+      <div>
+        <div class="font-bold text-sm text-white">${item.icon} ${escapeHTML(item.name.toUpperCase())}</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">${chCount} chapters</div>
+      </div>
+      <div class="text-right shrink-0">
+        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-black ${count > 0 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'bg-white/5 text-slate-500'}">
+          ${count} Q${count === 1 ? '' : 's'}
+        </span>
+      </div>
+    `;
+    grid.appendChild(btn);
+  });
+}
 
-            document.getElementById("absMonths").innerText = absMonths.toString().padStart(2, '0');
-            document.getElementById("absWeeks").innerText = absWeeks.toString().padStart(2, '0');
-            document.getElementById("absDays").innerText = absDays.toString().padStart(2, '0');
+function showPracticeChapters(subject) {
+  if (timerRunning) return;
+  practiceSubject = subject;
+  document.getElementById('practiceChapterHeading').textContent = `2. Choose ${subject} chapter`;
+  renderPracticeChapterList(subject);
+  document.getElementById('practiceChapterPicker').classList.remove('hidden');
+}
 
-            document.getElementById("runningHours").innerText = totalHours.toLocaleString();
-            document.getElementById("clockMinutes").innerText = clockMinutes.toString().padStart(2, '0');
-            document.getElementById("clockSeconds").innerText = clockSeconds.toString().padStart(2, '0');
-        }
+function renderPracticeChapterList(subject) {
+  const list = document.getElementById('practiceChapterList');
+  list.innerHTML = '';
 
-        /* ---------------- PRACTICE MARATHON TRACKER ---------------- */
-        const getTodayKey = () => new Date().toISOString().split('T')[0];
-        
-        let REAL_TODAY = getTodayKey();
-        const TOTAL_GOAL = 30000;
-        let selectedDate = REAL_TODAY;
-        let currentSubject = 'physics';
-        let viewMonthDate = new Date(); 
-        let myChart = null;
-        let db = JSON.parse(localStorage.getItem('practice_marathon_2026')) || { physics: {}, chemistry: {}, biology: {} };
+  chapters[subject].forEach(ch => {
+    const count = laps.filter(l => l.subject === subject && l.chapter === ch).length;
+    const btn = document.createElement('button');
+    btn.className = 'chapter-btn';
+    btn.onclick = () => openPracticeTimer(subject, ch);
 
-        function updateManzilMeter() {
-            let total = 0;
-            ['physics', 'chemistry', 'biology'].forEach(sub => {
-                if (db[sub]) {
-                    Object.values(db[sub]).forEach(count => { total += (parseInt(count) || 0); });
-                }
-            });
-            const percentage = Math.min((total / TOTAL_GOAL) * 100, 100);
-            document.getElementById('total-mcq-display').innerText = total.toLocaleString();
-            document.getElementById('manzil-percent').innerText = `${percentage.toFixed(1)}% Journey Completed`;
-            document.getElementById('mohit-walker').style.left = `${(percentage / 100) * 88}%`;
-        }
+    const name = document.createElement('span');
+    name.className = 'text-xs font-medium';
+    name.textContent = ch;
 
-        function saveDailyData() {
-            const val = parseInt(document.getElementById('log-count').value);
-            if (isNaN(val) || val < 0) return;
-            if (!db[currentSubject]) db[currentSubject] = {};
-            
-            db[currentSubject][selectedDate] = (db[currentSubject][selectedDate] || 0) + val;
-            localStorage.setItem('practice_marathon_2026', JSON.stringify(db));
-            renderCalendar(); 
-            updateManzilMeter();
-            document.getElementById('log-count').value = '';
-        }
+    const right = document.createElement('span');
+    right.className = `text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap ${
+      count > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'text-cyan-400'
+    }`;
+    right.textContent = count > 0 ? `${count} Qs →` : 'OPEN →';
 
-        function setSubject(s) {
-            currentSubject = s;
-            ['physics', 'chemistry', 'biology'].forEach(sub => {
-                const el = document.getElementById(`tab-${sub}`);
-                if (el) {
-                    el.className = `px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${sub === s ? 'bg-yellow-600 text-slate-900' : 'text-slate-500 hover:text-white'}`;
-                }
-            });
-            renderCalendar();
-        }
+    btn.append(name, right);
+    list.appendChild(btn);
+  });
+}
 
-        function renderCalendar() {
-            const y = viewMonthDate.getFullYear(), m = viewMonthDate.getMonth();
-            const daysInMonth = new Date(y, m + 1, 0).getDate(), firstDay = new Date(y, m, 1).getDay();
-            document.getElementById('month-display').innerText = viewMonthDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-            
-            const container = document.getElementById('calendar-days');
-            container.innerHTML = '';
-            for (let i = 0; i < firstDay; i++) container.innerHTML += '<div></div>';
-            
-            let scores = [];
-            for (let d = 1; d <= daysInMonth; d++) {
-                const dateKey = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const count = (db[currentSubject] && db[currentSubject][dateKey]) ? db[currentSubject][dateKey] : 0;
-                scores.push(count);
-                
-                let colorClass = 'bg-white/5 opacity-40 border-transparent';
-                if (count >= 100) colorClass = 'bg-emerald-600 text-white opacity-100';
-                else if (count >= 50) colorClass = 'bg-yellow-500 text-slate-950 font-bold opacity-100';
-                else if (count > 0) colorClass = 'bg-blue-600 text-white opacity-100';
+function backToPracticeSubjects() {
+  if (timerRunning) return;
+  document.getElementById('practiceChapterPicker').classList.add('hidden');
+}
 
-                let special = (dateKey === REAL_TODAY) ? 'today-sparkle' : (dateKey === selectedDate ? 'selected-date' : '');
-                container.innerHTML += `<div onclick="selectDate('${dateKey}')" class="aspect-square flex items-center justify-center rounded-lg text-[10px] border cursor-pointer transition-all ${colorClass} ${special}">${d}</div>`;
-            }
-            updateGraph(scores);
-        }
+function openPracticeTimer(subject, chapter) {
+  if (timerRunning) return;
+  practiceSubject = subject;
+  practiceChapter = chapter;
+  timerElapsed = 0;
 
-        function selectDate(date) {
-            selectedDate = date;
-            document.getElementById('active-date-box').innerText = date === REAL_TODAY ? `${date} (Today)` : date;
-            renderCalendar();
-        }
+  document.getElementById('practiceChoose').classList.add('hidden');
+  document.getElementById('practiceTimerPanel').classList.remove('hidden');
+  document.getElementById('practiceSubjectLabel').textContent = subject.toUpperCase();
+  document.getElementById('practiceChapterLabel').textContent = chapter;
+  document.getElementById('practiceTimer').textContent = '00:00:00.000';
+  document.getElementById('practiceStatus').textContent = 'Press START or Spacebar to begin timing this question';
+  document.getElementById('practiceStatus').className = 'text-xs text-slate-400 mt-3 min-h-[18px]';
+  document.getElementById('practiceStart').classList.remove('hidden');
+  document.getElementById('practiceStop').classList.add('hidden');
+  document.getElementById('practiceCancel').classList.add('hidden');
+  document.getElementById('practiceBack').classList.remove('hidden');
 
-        function updateGraph(data) {
-            const ctx = document.getElementById('analysisChart').getContext('2d');
-            if (myChart) myChart.destroy();
-            myChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: Array.from({length: data.length}, (_, i) => i + 1),
-                    datasets: [{ 
-                        label: `${currentSubject.toUpperCase()} MCQs`,
-                        data: data, 
-                        backgroundColor: '#3b82f6', 
-                        borderRadius: 4 
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
-                        x: { grid: { display: false } }
-                    }
-                }
-            });
-        }
+  renderChapterStats();
+}
 
-        function changeMonth(d) { 
-            viewMonthDate.setMonth(viewMonthDate.getMonth() + d); 
-            renderCalendar(); 
-        }
+function backToPracticeChapters() {
+  if (timerRunning) return;
+  document.getElementById('practiceTimerPanel').classList.add('hidden');
+  document.getElementById('practiceChoose').classList.remove('hidden');
+  document.getElementById('practiceChapterPicker').classList.remove('hidden');
+  renderPracticeSubjectGrid();
+  renderPracticeChapterList(practiceSubject);
+}
 
-        function deleteSelectedDayData() {
-            if(confirm(`Reset logged MCQs for ${selectedDate}?`)) {
-                if (db.physics) delete db.physics[selectedDate];
-                if (db.chemistry) delete db.chemistry[selectedDate];
-                if (db.biology) delete db.biology[selectedDate];
-                localStorage.setItem('practice_marathon_2026', JSON.stringify(db));
-                renderCalendar();
-                updateManzilMeter();
-            }
-        }
+function startPracticeTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  timerStartedAt = performance.now();
+  timerElapsed = 0;
 
-        window.onload = () => {
-            REAL_TODAY = getTodayKey();
-            selectedDate = REAL_TODAY;
-            const fullDateString = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-            document.getElementById('nav-display-date').innerText = fullDateString;
-            document.getElementById('active-date-box').innerText = `${REAL_TODAY} (Today)`;
-            
-            setSubject('physics');
-            updateManzilMeter();
-            renderCalendar();
+  const nextNum = getChapterLaps().length + 1;
+  document.getElementById('nextSessionBadge').textContent = `Recording Session #${nextNum} (Lap ${nextNum})...`;
+  document.getElementById('practiceStart').classList.add('hidden');
+  document.getElementById('practiceStop').classList.remove('hidden');
+  document.getElementById('practiceCancel').classList.remove('hidden');
+  document.getElementById('practiceBack').classList.add('hidden');
+  document.getElementById('practiceStatus').textContent = 'Stopwatch running · Press STOP or Spacebar to auto-save this question';
+  document.getElementById('practiceStatus').className = 'text-xs text-cyan-400 mt-3 min-h-[18px] font-semibold';
 
-            setInterval(updateLiveCounters, 1000);
-            updateLiveCounters();
-        };
-    </script>
+  timerInterval = setInterval(updatePracticeTimer, 16);
+}
+
+function updatePracticeTimer() {
+  if (!timerRunning) return;
+  timerElapsed = performance.now() - timerStartedAt;
+  document.getElementById('practiceTimer').textContent = formatDuration(timerElapsed, true);
+}
+
+function stopPracticeTimer() {
+  if (!timerRunning) return;
+  const duration = Math.max(1, Math.round(performance.now() - timerStartedAt));
+  timerRunning = false;
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  const now = new Date();
+  const lapRecord = {
+    id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    subject: practiceSubject,
+    chapter: practiceChapter,
+    duration,
+    dateKey: localDateKey(now),
+    date: now.toLocaleString(),
+    timestamp: Date.now()
+  };
+
+  laps.push(lapRecord);
+  saveLaps();
+
+  const savedSessionNum = getChapterLaps().length;
+  document.getElementById('practiceTimer').textContent = formatDuration(duration, true);
+  document.getElementById('practiceStatus').textContent =
+    `Saved Session #${savedSessionNum} (${formatDuration(duration, true)}) · Auto-synced!`;
+  document.getElementById('practiceStatus').className = 'text-xs text-emerald-400 mt-3 min-h-[18px] font-bold';
+
+  document.getElementById('practiceStop').classList.add('hidden');
+  document.getElementById('practiceCancel').classList.add('hidden');
+  document.getElementById('practiceStart').classList.remove('hidden');
+  document.getElementById('practiceBack').classList.remove('hidden');
+
+  syncAllUI();
+  showToast(`Session #${savedSessionNum} saved (+1 Question auto-synced)`, 'success');
+}
+
+function cancelPracticeTimer() {
+  if (!timerRunning) return;
+  timerRunning = false;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerElapsed = 0;
+
+  document.getElementById('practiceTimer').textContent = '00:00:00.000';
+  document.getElementById('practiceStatus').textContent = 'Cancelled · No question was recorded';
+  document.getElementById('practiceStatus').className = 'text-xs text-slate-400 mt-3 min-h-[18px]';
+  document.getElementById('practiceStop').classList.add('hidden');
+  document.getElementById('practiceCancel').classList.add('hidden');
+  document.getElementById('practiceStart').classList.remove('hidden');
+  document.getElementById('practiceBack').classList.remove('hidden');
+  renderChapterStats();
+}
+
+function getChapterLaps() {
+  return laps.filter(r => r.subject === practiceSubject && r.chapter === practiceChapter);
+}
+
+function deleteLapById(id) {
+  const target = laps.find(l => l.id === id);
+  if (!target) return;
+  openConfirm(
+    'Delete Recorded Lap?',
+    `Remove this lap (${formatDuration(target.duration, true)}) from ${target.chapter}? All dashboard stats, Manzil Meter, and Calendar counts will instantly re-sync.`,
+    () => {
+      laps = laps.filter(l => l.id !== id);
+      saveLaps();
+      syncAllUI();
+      showToast('Lap deleted and dashboard re-synced.', 'info');
+    }
+  );
+}
+
+function renderChapterStats() {
+  const list = getChapterLaps();
+  const totalMs = list.reduce((s, r) => s + (Number(r.duration) || 0), 0);
+  const todayKey = localDateKey(new Date());
+  const todayCount = list.filter(r => r.dateKey === todayKey).length;
+
+  if (!timerRunning) {
+    const nextNum = list.length + 1;
+    document.getElementById('nextSessionBadge').textContent = `Ready for Session #${nextNum} (Lap ${nextNum})`;
+  }
+
+  document.getElementById('chapterQuestions').textContent = list.length.toLocaleString();
+  document.getElementById('chapterTotal').textContent = formatDuration(totalMs);
+  document.getElementById('chapterAverage').textContent = formatAvgSeconds(totalMs, list.length);
+  document.getElementById('chapterToday').textContent = todayCount.toLocaleString();
+
+  const host = document.getElementById('chapterHistory');
+  if (!list.length) {
+    host.innerHTML = '<div class="text-slate-500 py-2">No laps recorded for this chapter yet. Press START to begin Session 1.</div>';
+    return;
+  }
+
+  host.innerHTML = list
+    .map((r, idx) => ({ ...r, lapNum: idx + 1 }))
+    .reverse()
+    .map(r => `
+      <div class="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] border border-white/5 px-3 py-2.5">
+        <div>
+          <div class="text-slate-200 font-bold">Session ${r.lapNum} (Lap ${r.lapNum})</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">${escapeHTML(r.date)}</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-cyan-400 font-mono font-bold">${formatDuration(r.duration, true)}</span>
+          <button
+            onclick="deleteLapById('${escapeHTML(r.id)}')"
+            class="text-[10px] px-2 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/25 text-red-400 font-bold"
+            title="Delete lap"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    `).join('');
+}
+
+function exportPracticeCSV() {
+  const list = getChapterLaps();
+  if (!list.length) {
+    showToast('No lap records to export for this chapter yet.', 'info');
+    return;
+  }
+  const rows = [
+    ['Session / Lap', 'Subject', 'Chapter', 'Duration (ms)', 'Duration (Formatted)', 'Date'],
+    ...list.map((r, idx) => [
+      `Session ${idx + 1} (Lap ${idx + 1})`,
+      r.subject,
+      r.chapter,
+      r.duration,
+      formatDuration(r.duration, true),
+      r.date
+    ])
+  ];
+  const csv = rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${practiceSubject.replace(/\s+/g, '_')}_${practiceChapter.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 32)}_Laps.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ======================== KEYBOARD & MODAL EVENTS ======================== */
+document.addEventListener('keydown', event => {
+  if (event.code !== 'Space' || event.repeat) return;
+  if (!document.getElementById('confirmModal').classList.contains('hidden')) return;
+  if (document.getElementById('practiceModal').classList.contains('hidden')) return;
+  if (document.getElementById('practiceTimerPanel').classList.contains('hidden')) return;
+
+  const t = event.target;
+  if (t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(t.tagName))) {
+    return;
+  }
+  event.preventDefault();
+  timerRunning ? stopPracticeTimer() : startPracticeTimer();
+});
+
+document.getElementById('practiceModal').addEventListener('click', event => {
+  if (event.target.id === 'practiceModal') closePractice();
+});
+
+/* ======================== INITIALIZATION ======================== */
+window.addEventListener('load', () => {
+  document.getElementById('nav-display-date').textContent = new Date().toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric'
+  });
+  selectedDate = localDateKey(new Date());
+  setSubject('physics');
+  refreshDashboard();
+  updateLiveCounters();
+  setInterval(updateLiveCounters, 1000);
+});
+</script>
 </body>
 </html>
